@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WB DICHT - Impulsamos tu negocio con tecnología. Desarrollo web, diseño, IA, SEO y automatización digital.">
+    <title>WB DICHT | Agencia de Desarrollo Web y Tecnología</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="bg-dynamic-container">
+        <canvas id="bgCanvas"></canvas>
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+        <div class="bg-grid-pattern"></div>
+    </div>
+
+    <svg style="display: none;">
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-0.999 3.648 3.742-0.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+        </symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </symbol>
+    </svg>
+
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <div class="logo-box">W</div>
+                <span class="logo-text">WB DICHT</span>
+            </a>
+
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir Menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                <li><a href="#automatizaciones" class="nav-link">Automatizaciones</a></li>
+                <li><a href="#portafolio" class="nav-link">Portafolio</a></li>
+                <li><a href="#proceso" class="nav-link">Proceso</a></li>
+                <li><a href="#precios" class="nav-link">Precios</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+                <li><a href="https://wa.me/51902749688" target="_blank" class="btn btn-primary" style="padding: 0.6rem 1.4rem; font-size: 0.9rem;">Cotizar</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <div class="container hero-grid">
+            <div class="hero-content reveal">
+                <div class="section-tag">💡 Agencia Digital de Alto Impacto</div>
+                <h1 class="hero-title animated-title">Impulsamos tu negocio con <span class="text-gradient shimmer-text">tecnología</span>.</h1>
+                <p class="hero-subtitle">Creamos páginas web modernas, rápidas y diseñadas para convertir visitantes en clientes de manera constante.</p>
+                <div class="hero-btns">
+                    <a href="https://wa.me/51902749688" target="_blank" class="btn btn-primary">Solicitar cotización</a>
+                    
+                    <a href="https://wa.me/51902749688" target="_blank" class="btn btn-whatsapp">
+                        <svg><use href="#icon-whatsapp"></use></svg>
+                        <span>WhatsApp</span>
+                    </a>
+                    
+                    <a href="https://instagram.com/web_pe77" target="_blank" class="btn btn-instagram">
+                        <svg><use href="#icon-instagram"></use></svg>
+                        <span>Instagram</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-mockup-wrapper reveal delay-1">
+                <div class="floating-badge badge-1">
+                    <span style="font-size: 1.5rem;">🚀</span>
+                    <div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">Rendimiento</div>
+                        <div style="font-size: 0.9rem; font-weight: 700; color: var(--accent-cyan);">99/100 Speed</div>
+                    </div>
+                </div>
+
+                <div class="floating-badge badge-2">
+                    <span style="font-size: 1.5rem;">📈</span>
+                    <div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">Conversión</div>
+                        <div style="font-size: 0.9rem; font-weight: 700; color: #25d366;">+150% Leads</div>
+                    </div>
+                </div>
+
+                <div class="hero-mockup">
+                    <div class="mockup-header">
+                        <div class="mockup-dot dot-red"></div>
+                        <div class="mockup-dot dot-yellow"></div>
+                        <div class="mockup-dot dot-green"></div>
+                        <div class="mockup-address">wbdicht.com</div>
+                    </div>
+                    <div class="mockup-body">
+                        <div class="mockup-nav">
+                            <div class="mockup-line" style="width: 60px;"></div>
+                            <div class="mockup-line" style="width: 30px;"></div>
+                        </div>
+                        <div class="mockup-hero-block"></div>
+                        <div class="mockup-grid">
+                            <div class="mockup-card"></div>
+                            <div class="mockup-card"></div>
+                            <div class="mockup-card"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="servicios">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Nuestras Soluciones</div>
+                <h2 class="section-title animated-title">Servicios que aceleran tu <span class="text-gradient">crecimiento digital</span></h2>
+                <p class="section-subtitle">Diseñamos estrategias tecnológicas a la medida de tu marca para destacar en el mercado actual.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card reveal delay-1">
+                    <div class="service-icon">🌐</div>
+                    <h3 class="service-title animated-card-title">Desarrollo web</h3>
+                    <p class="service-desc">Páginas profesionales, ultra rápidas y adaptadas perfectamente a celulares, tablets y computadoras.</p>
+                </div>
+
+                <div class="service-card reveal delay-2">
+                    <div class="service-icon">🎨</div>
+                    <h3 class="service-title animated-card-title">Diseño e identidad visual</h3>
+                    <p class="service-desc">Logos, paletas de colores y sistemas visuales sólidos para que tu negocio proyecte una imagen elite y memorable.</p>
+                </div>
+
+                <div class="service-card reveal delay-3">
+                    <div class="service-icon">🤖</div>
+                    <h3 class="service-title animated-card-title">Automatización con IA</h3>
+                    <p class="service-desc">Automatizamos tareas operativas y atención al cliente para que tu negocio ahorre tiempo y trabaje 24/7.</p>
+                </div>
+
+                <div class="service-card reveal delay-1">
+                    <div class="service-icon">🔎</div>
+                    <h3 class="service-title animated-card-title">SEO local</h3>
+                    <p class="service-desc">Optimizamos tu presencia digital en Google para que clientes potenciales en tu zona te encuentren de primero.</p>
+                </div>
+
+                <div class="service-card reveal delay-2">
+                    <div class="service-icon">🛠️</div>
+                    <h3 class="service-title animated-card-title">Mantenimiento</h3>
+                    <p class="service-desc">Actualizaciones continuas, seguridad, correcciones y soporte técnico garantizado después de publicar tu web.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="automation" id="automatizaciones">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Ecosistema Conectado</div>
+                <h2 class="section-title animated-title">Automatizaciones y <span class="text-gradient">Multi-Plataforma</span></h2>
+                <p class="section-subtitle">Integramos las herramientas que ya utilizas para eliminar el trabajo manual, responder prospectos en segundos y acelerar tus ventas 24/7.</p>
+            </div>
+
+            <div class="automation-grid">
+                <div class="automation-card reveal delay-1">
+                    <div class="automation-badge">Instant Messaging</div>
+                    <div class="automation-icon">💬</div>
+                    <h3 class="automation-title animated-card-title">Chatbots en WhatsApp & Instagram</h3>
+                    <p class="automation-desc">Agentes con IA entrenados con los datos de tu empresa. Responden dudas, envían catálogos y califican prospectos por <strong>WhatsApp Business, Instagram Direct y Facebook Messenger</strong> sin intervención humana.</p>
+                    <div class="apps-pills">
+                        <span class="pill pill-wa">WhatsApp API</span>
+                        <span class="pill pill-ig">Instagram DM</span>
+                        <span class="pill pill-fb">Messenger</span>
+                    </div>
+                </div>
+
+                <div class="automation-card reveal delay-2">
+                    <div class="automation-badge">Workflow Automation</div>
+                    <div class="automation-icon">⚡</div>
+                    <h3 class="automation-title animated-card-title">Orquestación de Flujos (Make & Zapier)</h3>
+                    <p class="automation-desc">Conectamos tu sitio web con tus sistemas favoritos usando <strong>Make (Integromat) y Zapier</strong>. Haz que un formulario web guarde datos en Google Sheets, active una alerta por Telegram y cree un contacto automáticamente.</p>
+                    <div class="apps-pills">
+                        <span class="pill pill-make">Make</span>
+                        <span class="pill pill-zapier">Zapier</span>
+                        <span class="pill pill-tg">Telegram</span>
+                    </div>
+                </div>
+
+                <div class="automation-card reveal delay-3">
+                    <div class="automation-badge">Lead Nurturing</div>
+                    <div class="automation-icon">📊</div>
+                    <h3 class="automation-title animated-card-title">Sincronización de CRM & Hojas de Cálculo</h3>
+                    <p class="automation-desc">Organiza tus nuevos prospectos en tiempo real. Sincroniza datos capturados con <strong>Google Sheets, Notion, HubSpot o Zoho CRM</strong>, detonando correos automáticos de bienvenida por <strong>Gmail o Mailchimp</strong>.</p>
+                    <div class="apps-pills">
+                        <span class="pill pill-sheets">Google Sheets</span>
+                        <span class="pill pill-crm">HubSpot / Notion</span>
+                        <span class="pill pill-mail">Gmail / Mailchimp</span>
+                    </div>
+                </div>
+
+                <div class="automation-card reveal delay-1">
+                    <div class="automation-badge">Smart Scheduling</div>
+                    <div class="automation-icon">📅</div>
+                    <h3 class="automation-title animated-card-title">Citas y Recordatorios Automatizados</h3>
+                    <p class="automation-desc">Permite que tus clientes elijan fecha y hora disponible con <strong>Calendly o Google Calendar</strong>. El sistema enviará recordatorios automáticos por WhatsApp y SMS para reducir las ausencias a cero.</p>
+                    <div class="apps-pills">
+                        <span class="pill pill-cal">Calendly</span>
+                        <span class="pill pill-gcal">Google Calendar</span>
+                        <span class="pill pill-sms">SMS Alert</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio" id="portafolio">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Proyectos Recientes</div>
+                <h2 class="section-title animated-title">Trabajos que marcan la <span class="text-gradient">diferencia</span></h2>
+                <p class="section-subtitle">Una muestra de nuestras soluciones creadas con altos estándares de diseño y rendimiento.</p>
+            </div>
+
+            <div class="portfolio-grid">
+                <div class="portfolio-card reveal delay-1">
+                    <div class="portfolio-img-wrapper">
+                        <div class="portfolio-demo-graphic" style="background: linear-gradient(135deg, #1e0533, #0b0726);">
+                            <div style="height: 12px; width: 40%; background: var(--accent-pink); border-radius: 4px; margin-bottom: 10px;"></div>
+                            <div style="height: 8px; width: 70%; background: rgba(255,255,255,0.2); border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="portfolio-tag">E-Commerce</div>
+                        <h3 class="portfolio-title animated-card-title">Tienda Online de Moda & Estilo</h3>
+                        <p class="portfolio-desc">Plataforma con pagos en línea integrados, navegación rápida y catálogo interactivo de productos.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-card reveal delay-2">
+                    <div class="portfolio-img-wrapper">
+                        <div class="portfolio-demo-graphic" style="background: linear-gradient(135deg, #051923, #003554);">
+                            <div style="height: 12px; width: 50%; background: var(--accent-cyan); border-radius: 4px; margin-bottom: 10px;"></div>
+                            <div style="height: 8px; width: 85%; background: rgba(255,255,255,0.2); border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="portfolio-tag">Corporativo</div>
+                        <h3 class="portfolio-title animated-card-title">Portal de Servicios Financieros</h3>
+                        <p class="portfolio-desc">Interfaz corporativa elegante con integración de métricas en vivo y diseño responsive responsivo.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-card reveal delay-3">
+                    <div class="portfolio-img-wrapper">
+                        <div class="portfolio-demo-graphic" style="background: linear-gradient(135deg, #0d2026, #050d10);">
+                            <div style="height: 12px; width: 35%; background: #25d366; border-radius: 4px; margin-bottom: 10px;"></div>
+                            <div style="height: 8px; width: 60%; background: rgba(255,255,255,0.2); border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="portfolio-tag">Landing Page</div>
+                        <h3 class="portfolio-title animated-card-title">Landing de Alta Conversión</h3>
+                        <p class="portfolio-desc">Estructura estratégica diseñada para campañas publicitarias con integración directa a WhatsApp.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process" id="proceso">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Metodología Clara</div>
+                <h2 class="section-title animated-title">Nuestro proceso de <span class="text-gradient">trabajo</span></h2>
+                <p class="section-subtitle">Un flujo ágil y transparente garantizando entregas a tiempo y sin complicaciones.</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="process-card reveal delay-1">
+                    <div class="process-number">01</div>
+                    <h3 class="process-title animated-card-title">Conocemos tu negocio</h3>
+                    <p class="process-desc">Entendemos qué vendes, tus metas y qué quieres conseguir específicamente.</p>
+                </div>
+
+                <div class="process-card reveal delay-2">
+                    <div class="process-number">02</div>
+                    <h3 class="process-title animated-card-title">Diseñamos</h3>
+                    <p class="process-desc">Creamos una propuesta visual personalizada y adaptada 100% a la esencia de tu marca.</p>
+                </div>
+
+                <div class="process-card reveal delay-3">
+                    <div class="process-number">03</div>
+                    <h3 class="process-title animated-card-title">Desarrollamos</h3>
+                    <p class="process-desc">Escribimos código limpio, rápido y funcional utilizando las mejores tecnologías web.</p>
+                </div>
+
+                <div class="process-card reveal delay-1">
+                    <div class="process-number">04</div>
+                    <h3 class="process-title animated-card-title">Lanzamiento</h3>
+                    <p class="process-desc">Publicamos tu plataforma en vivo, optimizada y totalmente lista para captar clientes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-us">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Ventajas Competitivas</div>
+                <h2 class="section-title animated-title">¿Por qué trabajar con <span class="text-gradient">WB DICHT</span>?</h2>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card reveal delay-1">
+                    <div class="why-icon-box">⚡</div>
+                    <div class="why-text">Velocidad garantizada</div>
+                </div>
+
+                <div class="why-card reveal delay-2">
+                    <div class="why-icon-box">📱</div>
+                    <div class="why-text">Diseño 100% adaptable</div>
+                </div>
+
+                <div class="why-card reveal delay-3">
+                    <div class="why-icon-box">🎯</div>
+                    <div class="why-text">Soluciones PYMES</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="precios">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">PLANES TRANSPARENTES</div>
+                <h2 class="section-title animated-title">Inversión adaptada a tu <span class="text-gradient">escala</span></h2>
+                <p class="section-subtitle">Selecciona la opción que mejor se adapte al momento actual de tu empresa.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card reveal delay-1">
+                    <h3 class="plan-name animated-card-title">WEB ESENCIAL</h3>
+                    <div class="plan-price"><span class="currency">S/ 400</span> <span class="period">/ único</span></div>
+                    <p class="plan-desc">Para negocios que necesitan comenzar a tener presencia online profesional.</p>
+                    <ul class="plan-features">
+                        <li>Diseño adaptable a móviles</li>
+                        <li>Hasta 3 secciones estructuradas</li>
+                        <li>Botón directo a WhatsApp</li>
+                        <li>Carga rápida optimizada</li>
+                        <li>Entrega rápida</li>
+                    </ul>
+                    <a href="https://wa.me/51902749688?text=Hola,%20me%20interesa%20el%20plan%20Web%20Esencial" target="_blank" class="btn btn-secondary">Elegir Esencial</a>
+                </div>
+
+                <div class="pricing-card featured reveal delay-2">
+                    <div class="popular-badge">⭐ Más Elegido</div>
+                    <h3 class="plan-name animated-card-title">WEB PROFESIONAL</h3>
+                    <div class="plan-price"><span class="currency text-gradient">S/ 600</span> <span class="period">/ único</span></div>
+                    <p class="plan-desc">Diseño totalmente personalizado con SEO e integración completa de herramientas.</p>
+                    <ul class="plan-features">
+                        <li>Diseño personalizado elite</li>
+                        <li>Múltiples secciones & portafolio</li>
+                        <li>SEO básico estructurado</li>
+                        <li>Publicación & Dominio asistido</li>
+                        <li>Mantenimiento inicial gratuito</li>
+                        <li>Formulario interactivo</li>
+                    </ul>
+                    <a href="https://wa.me/51902749688?text=Hola,%20me%20interesa%20el%20plan%20Web%20Profesional" target="_blank" class="btn btn-primary">Elegir Profesional</a>
+                </div>
+
+                <div class="pricing-card reveal delay-3">
+                    <h3 class="plan-name animated-card-title">WEB PREMIUM</h3>
+                    <div class="plan-price"><span class="currency">S/ 900</span> <span class="period">/ único</span></div>
+                    <p class="plan-desc">Para empresas que requieren automatizaciones avanzadas y máxima personalización.</p>
+                    <ul class="plan-features">
+                        <li>Todo lo del plan Profesional</li>
+                        <li>Secciones avanzadas e ilimitadas</li>
+                        <li>Integraciones con CRM y Make</li>
+                        <li>Optimización extrema de velocidad</li>
+                        <li>Soporte y mantenimiento extendido</li>
+                    </ul>
+                    <a href="https://wa.me/51902749688?text=Hola,%20me%20interesa%20el%20plan%20Web%20Premium" target="_blank" class="btn btn-secondary">Elegir Premium</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Dudas Comunes</div>
+                <h2 class="section-title animated-title">Preguntas <span class="text-gradient">Frecuentes</span></h2>
+                <p class="section-subtitle">Todo lo que necesitas saber antes de iniciar tu proyecto con nosotros.</p>
+            </div>
+
+            <div class="faq-wrapper">
+                <div class="faq-item reveal delay-1">
+                    <button class="faq-header">
+                        <span>¿Cuánto tiempo toma tener mi página web lista?</span>
+                        <div class="faq-icon">↓</div>
+                    </button>
+                    <div class="faq-body">
+                        El tiempo estándar de desarrollo varía entre 3 y 7 días hábiles, dependiendo del plan seleccionado y la entrega del contenido por parte del cliente.
+                    </div>
+                </div>
+
+                <div class="faq-item reveal delay-2">
+                    <button class="faq-header">
+                        <span>¿La página web funcionará bien en celulares?</span>
+                        <div class="faq-icon">↓</div>
+                    </button>
+                    <div class="faq-body">
+                        Absolutamente. Todos nuestros desarrollos son 100% responsivos y están optimizados para ofrecer el máximo rendimiento y visualización impecables en smartphones, tablets y computadoras.
+                    </div>
+                </div>
+
+                <div class="faq-item reveal delay-2">
+                    <button class="faq-header">
+                        <span>¿Puedo solicitar cambios durante el desarrollo?</span>
+                        <div class="faq-icon">↓</div>
+                    </button>
+                    <div class="faq-body">
+                        Sí. Nuestro proceso incluye etapas formales de revisión y retroalimentación previa a la publicación final para asegurar que el resultado cumpla con el 100% de tus expectativas.
+                    </div>
+                </div>
+
+                <div class="faq-item reveal delay-3">
+                    <button class="faq-header">
+                        <span>¿Ofrecen servicio de mantenimiento posterior?</span>
+                        <div class="faq-icon">↓</div>
+                    </button>
+                    <div class="faq-body">
+                        Sí. Ofrecemos planes de mantenimiento opcionales para encargarnos de actualizaciones, respaldos de seguridad y mejoras continuas mientras tú te enfocas en tu negocio.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contacto">
+        <div class="container">
+            <div class="cta-card reveal">
+                <h2 class="cta-title animated-title">Tu negocio merece una presencia digital <span class="text-gradient">profesional</span>.</h2>
+                <p class="cta-desc">Cuéntanos qué necesitas y creemos una solución a la medida exacta de tus metas comerciales.</p>
+                <div class="cta-btns">
+                    <a href="https://wa.me/51902749688" target="_blank" class="btn btn-primary">Solicitar cotización</a>
+                    <a href="https://wa.me/51902749688" target="_blank" class="btn btn-whatsapp">
+                        <svg><use href="#icon-whatsapp"></use></svg>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="https://instagram.com/web_pe77" target="_blank" class="btn btn-instagram">
+                        <svg><use href="#icon-instagram"></use></svg>
+                        <span>Instagram</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo" style="margin-bottom: 1rem;">
+                        <div class="logo-box">W</div>
+                        <span class="logo-text">WB DICHT</span>
+                    </a>
+                    <p class="footer-desc">Desarrollo web moderno, automatizaciones inteligentes y soluciones tecnológicas de alto rendimiento.</p>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="#inicio" class="footer-link">Inicio</a></li>
+                        <li><a href="#servicios" class="footer-link">Servicios</a></li>
+                        <li><a href="#automatizaciones" class="footer-link">Automatizaciones</a></li>
+                        <li><a href="#portafolio" class="footer-link">Portafolio</a></li>
+                        <li><a href="#precios" class="footer-link">Precios</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><a href="https://wa.me/51902749688" target="_blank" class="footer-link">WhatsApp: +51 902 749 688</a></li>
+                        <li><a href="https://instagram.com/web_pe77" target="_blank" class="footer-link">Instagram: @web_pe77</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 WB DICHT. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // TOGGLE MENU MOBILE
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // PREGUNTAS FRECUENTES (CADA UNA SE ABRE Y CIERRA DE MANERA INDEPENDIENTE)
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const header = item.querySelector('.faq-header');
+            header.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+
+        // INTERSECTION OBSERVER REVEAL ANIMATIONS
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // CANVAS BACKGROUND PARTICLES ENGINE
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let particles = [];
+
+        function initCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            createParticles();
+        }
+
+        window.addEventListener('resize', initCanvas);
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.radius = Math.random() * 1.5 + 0.5;
+                this.vx = (Math.random() - 0.5) * 0.4;
+                this.vy = (Math.random() - 0.5) * 0.4;
+                this.alpha = Math.random() * 0.5 + 0.2;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0) this.x = width;
+                if (this.x > width) this.x = 0;
+                if (this.y < 0) this.y = height;
+                if (this.y > height) this.y = 0;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(0, 242, 254, ${this.alpha})`;
+                ctx.fill();
+            }
+        }
+
+        function createParticles() {
+            particles = [];
+            const particleCount = Math.floor((width * height) / 12000);
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function drawConnections() {
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a + 1; b < particles.length; b++) {
+                    let dx = particles[a].x - particles[b].x;
+                    let dy = particles[a].y - particles[b].y;
+                    let dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 130) {
+                        let alpha = (1 - dist / 130) * 0.25;
+                        ctx.strokeStyle = `rgba(0, 242, 254, ${alpha})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            drawConnections();
+            requestAnimationFrame(animate);
+        }
+
+        initCanvas();
+        animate();
+    </script>
+</body>
+</html>
